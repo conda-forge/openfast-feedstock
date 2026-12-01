@@ -17,7 +17,7 @@ source:
 
   
 build:
-  number: 471
+  number: 472
   missing_dso_whitelist:
     - "*/libopenfastlib.dll"   # [win]
 
