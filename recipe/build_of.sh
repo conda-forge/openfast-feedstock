@@ -2,6 +2,7 @@
 
 mkdir build
 
+EXTRA_CMAKE_ARGS=""
 if [ "$(uname)" == "Darwin" ]; then
 
     if [ -n "${FFLAGS}" ] ; then
@@ -21,6 +22,9 @@ if [ "$(uname)" == "Darwin" ]; then
     else
 	export CXXFLAGS="-O2"
     fi
+
+    # FAST.Farm is linked by gfortran but contains C++ objects
+    EXTRA_CMAKE_ARGS="-DCMAKE_Fortran_STANDARD_LIBRARIES=-lc++"
 fi
 
 btype="Release"
@@ -35,7 +39,9 @@ cmake \
     -DDOUBLE_PRECISION=OFF \
     -DBLA_VENDOR=OpenBLAS \
     -DBLA_STATIC=ON \
-    -DBUILD_FASTFARM=ON
+    -DBUILD_FASTFARM=ON \
+    ${EXTRA_CMAKE_ARGS}
 
+grep -E "link line:|==> lib|implicit libs" build/CMakeFiles/CMakeConfigureLog.yaml
 
 cmake --build build --target install -j ${CPU_COUNT}
